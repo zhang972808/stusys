@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d D:\\\\PythonProject1)",
+      "Bash(.venv\\\\Scripts\\\\python.exe -c \"from app.main import app; print\\('App imports successfully!'\\)\")",
+      "Bash(cd D:\\\\\\\\PythonProject1)",
+      "Bash(.venv\\\\\\\\Scripts\\\\\\\\python.exe -c \"from app.main import app; print\\('App imports successfully!'\\)\")",
+      "Bash(.venv/Scripts/python.exe -c \"from app.main import app; print\\('App imports successfully!'\\)\")",
+      "Bash(.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/login)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/students)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/courses)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/admin)",
+      "Bash(.venv/Scripts/python.exe -c ' *)",
+      "Bash(.venv/Scripts/python.exe -c \"from app.main import app; print\\('OK - App imports successfully'\\); print\\('Exception handler registered:', any\\('http_exception_handler' in str\\(h\\) for h in app.exception_handlers.keys\\(\\)\\) if app.exception_handlers else 'No handlers'\\)\")",
+      "Bash(.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001)",
+      "Bash(.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002)",
+      "Bash(powershell *)",
+      "Bash(D:/PythonProject1/.venv/Scripts/python.exe *)"
+    ]
+  }
+}

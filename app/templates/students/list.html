@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% import "shared/pagination.html" as pg %}
+{% block title %}学生管理{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>学生管理</h2>
+    {% if current_user.role == 'admin' %}
+    <a href="/students/create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> 添加学生
+    </a>
+    {% endif %}
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="search" placeholder="姓名/学号/专业" value="{{ search or '' }}">
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="department" placeholder="院系" value="{{ department or '' }}">
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="major" placeholder="专业" value="{{ major or '' }}">
+            </div>
+            <div class="col-md-2">
+                <input type="number" class="form-control" name="enrollment_year" placeholder="入学年份" value="{{ enrollment_year or '' }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search"></i> 搜索</button>
+            </div>
+            <div class="col-md-1">
+                <a href="/students" class="btn btn-outline-secondary w-100">重置</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if students and students.rows %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>学号</th>
+                    <th>姓名</th>
+                    <th>院系</th>
+                    <th>专业</th>
+                    <th>班级</th>
+                    <th>入学年份</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students.rows %}
+                <tr>
+                    <td>{{ s.student_number }}</td>
+                    <td>{{ s.full_name }}</td>
+                    <td>{{ s.department }}</td>
+                    <td>{{ s.major }}</td>
+                    <td>{{ s.class_name }}</td>
+                    <td>{{ s.enrollment_year }}</td>
+                    <td>
+                        <a href="/students/{{ s.id }}" class="btn btn-sm btn-outline-primary">详情</a>
+                        {% if current_user.role == 'admin' %}
+                        <a href="/students/{{ s.id }}/edit" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        <form action="/students/{{ s.id }}/delete" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" data-confirm="确定要删除该学生吗？">删除</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{ pg.render_pagination(students) }}
+{% else %}
+<div class="alert alert-info">暂无学生数据</div>
+{% endif %}
+{% endblock %}

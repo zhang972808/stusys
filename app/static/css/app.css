@@ -1,0 +1,6 @@
+/* Custom styles */
+body { background-color: #f5f7fa; }
+.card { border: none; border-radius: 0.5rem; }
+.table th { background-color: #f8f9fa; font-weight: 600; }
+.navbar { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.badge-role { font-size: 0.75rem; }

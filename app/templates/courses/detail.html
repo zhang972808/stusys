@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ course.course_name }} - 课程详情{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ course.course_code }} - {{ course.course_name }}</h2>
+    <div>
+        {% if current_user.role == 'admin' or (current_user.role == 'teacher' and course.teacher_id == current_user.id) %}
+        <a href="/courses/{{ course.id }}/edit" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> 编辑</a>
+        {% endif %}
+        <a href="/courses" class="btn btn-outline-primary ms-1">返回列表</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">课程信息</h5></div>
+            <div class="card-body">
+                <p><strong>课程代码：</strong>{{ course.course_code }}</p>
+                <p><strong>课程名称：</strong>{{ course.course_name }}</p>
+                <p><strong>学分：</strong>{{ course.credits }}</p>
+                <p><strong>授课教师：</strong>{{ course.teacher_name or '未分配' }}</p>
+                <p><strong>学期：</strong>{{ course.semester }}</p>
+                <p><strong>上课时间：</strong>{{ course.schedule_info or '未安排' }}</p>
+                <p><strong>课程容量：</strong>
+                    {% set pct = (course.enrolled_count / course.max_capacity * 100) if course.max_capacity else 0 %}
+                    <span class="{% if pct >= 100 %}badge bg-danger{% elif pct >= 80 %}badge bg-warning{% endif %}">
+                        {{ course.enrolled_count }} / {{ course.max_capacity }}
+                    </span>
+                </p>
+                <p><strong>课程描述：</strong>{{ course.description or '暂无' }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">选课学生名单</h5></div>
+            <div class="card-body">
+                {% if students and students.rows %}
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>学号</th><th>姓名</th><th>院系</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students.rows %}
+                        <tr>
+                            <td>{{ s.student_number }}</td>
+                            <td>{{ s.student_name }}</td>
+                            <td>{{ s.department }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <small class="text-muted">共 {{ students.total }} 名学生</small>
+                {% else %}
+                <p class="text-muted">暂无学生选课</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

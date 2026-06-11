@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑学生' if student else '添加学生' }}{% endblock %}
+
+{% block content %}
+<h2>{{ '编辑学生' if student else '添加学生' }}</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">用户名 {% if not student %}<span class="text-danger">*</span>{% endif %}</label>
+                <input type="text" class="form-control" name="username" value="{{ student.username if student else '' }}" {% if student %}readonly{% else %}required{% endif %}>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">密码 {% if not student %}<span class="text-danger">*</span>{% endif %}</label>
+                <input type="password" class="form-control" name="password" {% if not student %}required{% else %}placeholder="留空则不修改"{% endif %}>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">姓名 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="full_name" value="{{ student.full_name if student else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">邮箱 <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" name="email" value="{{ student.email if student else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">学号 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="student_number" value="{{ student.student_number if student else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">班级</label>
+                <input type="text" class="form-control" name="class_name" value="{{ student.class_name if student else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">院系</label>
+                <input type="text" class="form-control" name="department" value="{{ student.department if student else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">专业</label>
+                <input type="text" class="form-control" name="major" value="{{ student.major if student else '' }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">入学年份 <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" name="enrollment_year" value="{{ student.enrollment_year if student else '' }}" required>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">{{ '保存' if student else '创建' }}</button>
+                <a href="/students" class="btn btn-outline-secondary ms-2">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

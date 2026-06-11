@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% import "shared/pagination.html" as pg %}
+{% block title %}课程管理{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>课程管理</h2>
+    {% if current_user.role in ('admin', 'teacher') %}
+    <a href="/courses/create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> 添加课程</a>
+    {% endif %}
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="search" placeholder="课程代码/名称" value="{{ search or '' }}">
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="semester" placeholder="学期（如 2026-Spring）" value="{{ semester or '' }}">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search"></i> 搜索</button>
+            </div>
+            <div class="col-md-2">
+                <a href="/courses" class="btn btn-outline-secondary w-100">重置</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if courses and courses.rows %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>课程代码</th>
+                    <th>课程名称</th>
+                    <th>学分</th>
+                    <th>授课教师</th>
+                    <th>学期</th>
+                    <th>选课/容量</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses.rows %}
+                <tr>
+                    <td>{{ c.course_code }}</td>
+                    <td>{{ c.course_name }}</td>
+                    <td>{{ c.credits }}</td>
+                    <td>{{ c.teacher_name or '未分配' }}</td>
+                    <td>{{ c.semester }}</td>
+                    <td>
+                        {% set pct = (c.enrolled_count / c.max_capacity * 100) if c.max_capacity else 0 %}
+                        <span class="{% if pct >= 100 %}text-danger{% elif pct >= 80 %}text-warning{% endif %}">
+                            {{ c.enrolled_count }} / {{ c.max_capacity }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/courses/{{ c.id }}" class="btn btn-sm btn-outline-primary">详情</a>
+                        {% if current_user.role == 'admin' or (current_user.role == 'teacher' and c.teacher_id == current_user.id) %}
+                        <a href="/courses/{{ c.id }}/edit" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        {% endif %}
+                        {% if current_user.role == 'admin' %}
+                        <form action="/courses/{{ c.id }}/delete" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" data-confirm="确定要删除该课程吗？">删除</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{ pg.render_pagination(courses) }}
+{% else %}
+<div class="alert alert-info">暂无课程数据</div>
+{% endif %}
+{% endblock %}

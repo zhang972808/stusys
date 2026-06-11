@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}GPA 成绩单{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ gpa.student_name }} 的 GPA 成绩单</h2>
+    <a href="/grades" class="btn btn-outline-primary">返回成绩列表</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-primary">{{ gpa.cumulative_gpa if gpa.cumulative_gpa is not none else 'N/A' }}</h1>
+                <p class="text-muted mb-0">累计 GPA</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-success">{{ gpa.total_credits }}</h1>
+                <p class="text-muted mb-0">已完成学分</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-info">
+            <div class="card-body text-center">
+                <h1 class="display-4 text-info">{{ gpa.course_count }}</h1>
+                <p class="text-muted mb-0">已修课程数</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if gpa.details %}
+<div class="card">
+    <div class="card-header"><h5 class="mb-0">成绩明细</h5></div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>课程代码</th>
+                    <th>课程名称</th>
+                    <th>学分</th>
+                    <th>学期</th>
+                    <th>分数</th>
+                    <th>等级</th>
+                    <th>绩点</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in gpa.details %}
+                <tr>
+                    <td>{{ d.course_code }}</td>
+                    <td>{{ d.course_name }}</td>
+                    <td>{{ d.credits }}</td>
+                    <td>{{ d.semester }}</td>
+                    <td>{{ d.score if d.score is not none else '-' }}</td>
+                    <td>
+                        {% if d.grade_letter %}
+                        <span class="badge {% if d.grade_point and d.grade_point >= 3.0 %}bg-success{% elif d.grade_point and d.grade_point >= 2.0 %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ d.grade_letter }}
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>{{ d.grade_point if d.grade_point is not none else '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑课程' if course else '添加课程' }}{% endblock %}
+
+{% block content %}
+<h2>{{ '编辑课程' if course else '添加课程' }}</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">课程代码 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="course_code" value="{{ course.course_code if course else '' }}" {% if course %}readonly{% else %}required{% endif %}>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">课程名称 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="course_name" value="{{ course.course_name if course else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">学分 <span class="text-danger">*</span></label>
+                <input type="number" step="0.5" class="form-control" name="credits" value="{{ course.credits if course else '' }}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">授课教师</label>
+                <select class="form-select" name="teacher_id">
+                    <option value="0">未分配</option>
+                    {% for t in teachers %}
+                    <option value="{{ t.id }}" {% if course and course.teacher_id == t.id %}selected{% endif %}>{{ t.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">学期 <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="semester" value="{{ course.semester if course else '' }}" required placeholder="如：2026-Spring">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">最大选课人数</label>
+                <input type="number" class="form-control" name="max_capacity" value="{{ course.max_capacity if course else 30 }}">
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">上课时间安排</label>
+                <input type="text" class="form-control" name="schedule_info" value="{{ course.schedule_info if course else '' }}" placeholder="如：Mon 10:00-11:30, Wed 10:00-11:30">
+            </div>
+            <div class="col-12">
+                <label class="form-label">课程描述</label>
+                <textarea class="form-control" name="description" rows="3">{{ course.description if course else '' }}</textarea>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">{{ '保存' if course else '创建' }}</button>
+                <a href="/courses" class="btn btn-outline-secondary ms-2">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

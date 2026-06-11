@@ -1,0 +1,9 @@
+username,password,email,full_name,student_number,class_name,department,major,enrollment_year
+zhangsan,123456,zhangsan@school.edu.cn,张三,2024001,计算机科学1班,计算机学院,计算机科学与技术,2024
+lisi,123456,lisi@school.edu.cn,李四,2024002,计算机科学1班,计算机学院,计算机科学与技术,2024
+wangwu,123456,wangwu@school.edu.cn,王五,2024003,软件工程1班,软件学院,软件工程,2024
+zhaoliu,123456,zhaoliu@school.edu.cn,赵六,2024004,软件工程2班,软件学院,软件工程,2024
+sunqi,123456,sunqi@school.edu.cn,孙七,2024005,信息管理1班,信息学院,信息管理与信息系统,2024
+zhouba,123456,zhouba@school.edu.cn,周八,2024006,数据科学1班,人工智能学院,数据科学与大数据技术,2024
+wujiu,123456,wujiu@school.edu.cn,吴九,2024007,人工智能1班,人工智能学院,人工智能,2024
+zhengshi,123456,zhengshi@school.edu.cn,郑十,2024008,网络安全1班,网络空间安全学院,网络空间安全,2024

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}批量导入学生{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">批量导入学生</h2>
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">上传 CSV 文件</h5></div>
+    <div class="card-body">
+        <form action="/admin/import-students" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">选择 CSV 文件</label>
+                <input type="file" class="form-control" name="file" accept=".csv" required>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-upload"></i> 上传导入
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">CSV 文件格式说明</h5></div>
+    <div class="card-body">
+        <p class="text-muted">CSV 文件的第一行必须是表头，列顺序不限。必填字段标有 <span class="text-danger">*</span>。</p>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>字段</th>
+                        <th>说明</th>
+                        <th>必填</th>
+                        <th>示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>username</code></td><td>用户名（登录用）</td><td><span class="text-danger">*</span></td><td>zhangsan</td></tr>
+                    <tr><td><code>password</code></td><td>密码</td><td><span class="text-danger">*</span></td><td>123456</td></tr>
+                    <tr><td><code>email</code></td><td>邮箱</td><td><span class="text-danger">*</span></td><td>zhangsan@school.edu.cn</td></tr>
+                    <tr><td><code>full_name</code></td><td>姓名</td><td><span class="text-danger">*</span></td><td>张三</td></tr>
+                    <tr><td><code>student_number</code></td><td>学号</td><td><span class="text-danger">*</span></td><td>2024001</td></tr>
+                    <tr><td><code>class_name</code></td><td>班级</td><td></td><td>计算机科学1班</td></tr>
+                    <tr><td><code>department</code></td><td>院系</td><td></td><td>计算机学院</td></tr>
+                    <tr><td><code>major</code></td><td>专业</td><td></td><td>计算机科学与技术</td></tr>
+                    <tr><td><code>enrollment_year</code></td><td>入学年份</td><td></td><td>2024</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-3">
+            <p><strong>示例 CSV 内容：</strong></p>
+            <pre class="bg-light p-3 border rounded"><code>username,password,email,full_name,student_number,class_name,department,major,enrollment_year
+zhangsan,123456,zhangsan@school.edu.cn,张三,2024001,计算机1班,计算机学院,计算机科学,2024
+lisi,123456,lisi@school.edu.cn,李四,2024002,计算机1班,计算机学院,计算机科学,2024
+wangwu,123456,wangwu@school.edu.cn,王五,2024003,软件1班,软件学院,软件工程,2024</code></pre>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent)">复制示例</button>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">导入结果</h5></div>
+    <div class="card-body">
+        {% if import_result %}
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle"></i> 成功导入 <strong>{{ import_result.created }}</strong> 名学生
+                {% if import_result.skipped > 0 %}
+                ，跳过 <strong>{{ import_result.skipped }}</strong> 条
+                {% endif %}
+            </div>
+            {% if import_result.errors %}
+            <div class="alert alert-warning">
+                <strong>警告/错误详情：</strong>
+                <ul class="mb-0 mt-1">
+                    {% for err in import_result.errors[:20] %}
+                    <li>{{ err }}</li>
+                    {% endfor %}
+                    {% if import_result.errors|length > 20 %}
+                    <li class="text-muted">... 还有 {{ import_result.errors|length - 20 }} 条</li>
+                    {% endif %}
+                </ul>
+            </div>
+            {% endif %}
+        {% else %}
+            <p class="text-muted mb-0">上传 CSV 文件后，导入结果将显示在这里。</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a href="/students" class="btn btn-outline-primary">查看学生列表</a>
+    <a href="/admin" class="btn btn-outline-secondary">返回管理后台</a>
+    <a href="/docs" target="_blank" class="btn btn-outline-info">API 文档 (Swagger)</a>
+</div>
+{% endblock %}

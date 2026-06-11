@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }} - 学生详情{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>学生详情</h2>
+    <div>
+        {% if current_user.role == 'admin' %}
+        <a href="/students/{{ student.id }}/edit" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i> 编辑</a>
+        {% endif %}
+        <a href="/students" class="btn btn-outline-primary ms-1">返回列表</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0">基本信息</h5></div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 mb-2"><strong>学号：</strong>{{ student.student_number }}</div>
+            <div class="col-md-3 mb-2"><strong>姓名：</strong>{{ student.full_name }}</div>
+            <div class="col-md-3 mb-2"><strong>邮箱：</strong>{{ student.email }}</div>
+            <div class="col-md-3 mb-2"><strong>用户名：</strong>{{ student.username }}</div>
+            <div class="col-md-3 mb-2"><strong>院系：</strong>{{ student.department }}</div>
+            <div class="col-md-3 mb-2"><strong>专业：</strong>{{ student.major }}</div>
+            <div class="col-md-3 mb-2"><strong>班级：</strong>{{ student.class_name }}</div>
+            <div class="col-md-3 mb-2"><strong>入学年份：</strong>{{ student.enrollment_year }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
